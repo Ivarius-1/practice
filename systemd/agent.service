@@ -1,0 +1,12 @@
+[Unit]
+Description=Demo Agent
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/baremetal-orchestrator-demo
+ExecStart=/opt/baremetal-orchestrator-demo/agent --listen :9090 --controller http://10.0.0.1:8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
